@@ -23,7 +23,11 @@ Que peut utiliser un point $v$ pour décider de sa prochaine valeur ? Fidèles �
 $$
 u_v(t+1) \;=\; u_v(t) \;-\; \varepsilon\, (Lu(t))_v ,
 $$
-où $\varepsilon > 0$ est un petit pas. (Le coefficient devant $u_v(t)$ doit valoir $1$ : sinon un champ constant, censé être inerte, se mettrait à croître ou à fondre sur place.)
+où $\varepsilon > 0$ est un petit pas. Trois remarques sur cette écriture. Le coefficient devant $u_v(t)$ doit valoir $1$ : sinon un champ constant, censé être inerte, se mettrait à croître ou à fondre sur place. Le signe est forcé : avec $\varepsilon < 0$, un point qui dépasse ses voisins ($Lu > 0$) dépasserait encore plus au pas suivant, et tout pic s'emballerait. Et « petit » a un sens précis, qu'on lit en regroupant les termes :
+$$
+u_v(t+1) \;=\; \bigl(1 - \varepsilon\deg v\bigr)\,u_v(t) \;+\; \varepsilon\deg v\;\bar u_v(t),
+$$
+où $\bar u_v$ est la moyenne des voisins. La nouvelle valeur est un **barycentre** entre l'ancienne et la moyenne des voisins ; tant que $\varepsilon \deg v \le 1$, elle tombe *entre* les deux.
 
 Lisons cette règle en français avant de la lancer :
 
@@ -34,6 +38,8 @@ Un point au-dessus de la moyenne locale ($Lu > 0$) redescend ; un point en desso
 ## 3. L'expérience : on lâche la bosse
 
 Prenons $\varepsilon = \tfrac{1}{2}$ pour la lisibilité (sur la chaîne, la règle devient : *chaque point prend la moyenne de ses deux voisins*, puisque $u_n(t+1) = u_n - \tfrac12(2u_n - u_{n-1} - u_{n+1}) = \tfrac{u_{n-1}+u_{n+1}}{2}$). Calculons à la main.
+
+![Comment la règle fabrique un nœud de demain : il ne regarde que la rangée d'aujourd'hui, et prend la moitié de chacun de ses deux voisins. Le sommet (à gauche) reçoit $1$ ; le flanc droit (à droite) aussi. Rien, dans ce geste, ne distingue la gauche de la droite.](../figures/fabrique-diffusion.png)
 
 **À $t=0$ :**
 $$
@@ -50,11 +56,13 @@ $$
 \dots,\ 0.25,\ 0.5,\ 0.75,\ 1,\ 0.75,\ 0.5,\ 0.25,\ \dots
 $$
 
+![La bosse $(1,2,1)$ livrée à la règle du premier ordre. Elle reste centrée sur le même nœud et s'affaisse : au bout de vingt pas, elle n'est plus qu'une vague boursouflure.](../figures/diffusion.png)
+
 Le verdict est sans appel, et il est double.
 
 **Premier constat : la bosse ne va nulle part.** Elle est restée exactement centrée en $0$. Par symétrie, c'était couru d'avance : la configuration initiale est symétrique autour de $0$, la règle est symétrique, donc le champ reste symétrique pour toujours. Rien, dans cette dynamique, ne peut choisir la droite plutôt que la gauche.
 
-**Second constat : elle se dissout.** Son maximum fond ($2 \to 1 \to 1 \to \dots$), sa largeur croît. Le total, lui, ne bouge pas — la somme $\sum_n u_n(t)$ vaut $4$ à chaque instant, car chaque point ne fait que redistribuer. L'objet ne disparaît pas : il **s'étale**, jusqu'à devenir un brouillard uniforme et indiscernable.
+**Second constat : elle se dissout.** Son maximum fond ($2 \to 1 \to 1 \to \dots$), sa largeur croît. Le total, lui, ne bouge pas — la somme $\sum_n u_n(t)$ vaut $4$ à chaque instant. On le comprend en lisant la règle dans l'autre sens : dire que chaque point *prend* la moyenne de ses deux voisins, c'est dire que chaque point *donne* la moitié de sa valeur à gauche et la moitié à droite. Rien n'est créé, rien n'est perdu : tout est redistribué. L'objet ne disparaît pas : il **s'étale**, jusqu'à devenir un brouillard uniforme et indiscernable.
 
 Ce comportement porte un nom : la **diffusion**. Notre règle est exactement l'équation de la chaleur discrète, $u(t+1) - u(t) = -\varepsilon L u(t)$, l'analogue de $\partial_t u = \Delta u$. Nous avons construit un excellent modèle… de goutte d'encre dans l'eau. Pas de balle.
 
@@ -64,12 +72,16 @@ Un lecteur combatif objectera : la bosse était immobile au départ, rien d'éto
 $$
 u_{-1} = 1,\quad u_0 = 2,\quad u_1 = 3,\qquad u_n = 0 \text{ ailleurs.}
 $$
-Un pas de calcul ($t=1$) : $\;\dots,\ 0.5,\ 1,\ 2.5,\ 1,\ 1.5,\ \dots$ — le centre de gravité, lui, n'a pas bougé. Ce n'est pas un accident. Calculons le **barycentre** $X(t) = \sum_n n\, u_n(t) \,/\, \sum_n u_n(t)$. Le dénominateur est conservé (§3). Pour le numérateur :
+Un pas de calcul ($t=1$) : $\;\dots,\ 0.5,\ 1,\ 2,\ 1,\ 1.5,\ \dots$ — le centre de gravité, lui, n'a pas bougé.
+
+![La bosse penchée, avant et après un pas (la taille des pastilles suit la valeur). Le poids s'est redistribué des deux côtés, mais le centre de gravité (triangle) est resté au même endroit, un tiers de cran à droite du nœud $0$.](../figures/bosse-poussee.png){width=80%}
+
+Ce n'est pas un accident. Calculons le **barycentre** $X(t) = \sum_n n\, u_n(t) \,/\, \sum_n u_n(t)$. Le dénominateur est conservé (§3). Pour le numérateur :
 $$
 \sum_n n\, u_n(t+1) = \sum_n n\,\frac{u_{n-1}(t) + u_{n+1}(t)}{2}
 = \sum_m \frac{(m+1) + (m-1)}{2}\, u_m(t) = \sum_m m\, u_m(t).
 $$
-Le barycentre est **rigoureusement immobile**, quel que soit le profil initial. On peut sculpter la bosse comme on veut : son centre ne se déplacera jamais d'un pouce. La dynamique de nivellement est constitutionnellement incapable de transporter quoi que ce soit.
+(Avec un $\varepsilon$ quelconque, le même calcul marche : $\sum_n n\,(Lu)_n = \sum_m \bigl(2m - (m+1) - (m-1)\bigr)u_m = 0$, donc le terme en $\varepsilon$ ne déplace rien.) Le barycentre est **rigoureusement immobile**, quel que soit le profil initial. On peut sculpter la bosse comme on veut : son centre ne se déplacera jamais d'un pouce. La dynamique de nivellement est constitutionnellement incapable de transporter quoi que ce soit.
 
 ## 5. L'autopsie : où l'information de direction pourrait-elle vivre ?
 
@@ -89,11 +101,18 @@ La mécanique nous fait ici un clin d'œil qu'il faut savourer : c'est exactemen
 
 ## 6. Une remarque avant de continuer : le hasard n'aurait pas fait mieux
 
-On aurait pu tenter une autre voie naïve : lâcher un jeton sur un nœud, et le faire sauter à chaque instant vers un voisin choisi au hasard — une **marche aléatoire**. C'est le même échec, vu de profil. Sur la chaîne, la position après $t$ pas est $X_t = \xi_1 + \dots + \xi_t$ avec des pas indépendants $\xi_i = \pm 1$ ; d'où
+On aurait pu tenter une autre voie naïve : lâcher un jeton sur un nœud, et le faire sauter à chaque instant vers un voisin choisi au hasard — une **marche aléatoire**. C'est le même échec, vu de profil. Sur la chaîne, la position après $t$ pas est $X_t = \xi_1 + \dots + \xi_t$ avec des pas indépendants $\xi_i = \pm 1$. En moyenne, les pas à gauche compensent les pas à droite : $\mathbb{E}[X_t] = 0$. Pour mesurer l'éloignement, il faut donc regarder le carré :
 $$
-\mathbb{E}[X_t] = 0, \qquad \mathbb{E}[X_t^2] = t, \qquad \text{distance typique} \sim \sqrt{t}.
+X_t^2 \;=\; \sum_i \xi_i^2 \;+\; \sum_{i \neq j} \xi_i\,\xi_j .
 $$
-Un mobile digne de ce nom parcourt une distance proportionnelle à $t$ — le régime **balistique**. La marche aléatoire fait $\sqrt t$ — le régime **diffusif** : pour aller deux fois plus loin, il lui faut *quatre* fois plus de temps. Et la raison profonde est identique : à chaque pas, le jeton ignore d'où il vient ; son prochain saut ne dépend que de sa position présente. Diffusion déterministe du champ, marche aléatoire du jeton : deux visages du même défaut, **l'absence de mémoire**. (Ce n'est pas un hasard si la densité de probabilité de la marche obéit précisément à notre équation de diffusion.)
+Chaque $\xi_i^2$ vaut $1$ : la première somme vaut $t$. Dans la seconde, chaque produit $\xi_i\xi_j$ vaut $+1$ ou $-1$ avec la même probabilité (les deux pas s'ignorent) : sa moyenne est nulle. Il reste
+$$
+\mathbb{E}[X_t^2] = t, \qquad \text{soit une distance typique} \sim \sqrt{t}.
+$$
+
+![Quatorze marches aléatoires sur la chaîne. Elles s'éloignent de leur point de départ comme $\sqrt{t}$ ; un mobile qui avancerait d'un cran par pas suivrait la droite en tirets et sortirait du cadre en soixante pas.](../figures/marche-aleatoire.png)
+
+Un mobile digne de ce nom parcourt une distance proportionnelle à $t$ — le régime **balistique**. La marche aléatoire fait $\sqrt t$ — le régime **diffusif** : pour aller deux fois plus loin, il lui faut *quatre* fois plus de temps. Et la raison profonde est identique : à chaque pas, le jeton ignore d'où il vient ; son prochain saut ne dépend que de sa position présente. Diffusion déterministe du champ, marche aléatoire du jeton : deux visages du même défaut, **l'absence de mémoire**. (Ce n'est pas un hasard : pour être en $n$ demain, le jeton doit être aujourd'hui en $n-1$ ou en $n+1$ et tirer le bon côté, donc $p_n(t+1) = \tfrac12 p_{n-1}(t) + \tfrac12 p_{n+1}(t)$. La probabilité de présence obéit précisément à notre règle de diffusion.)
 
 ## 7. Où nous en sommes
 
@@ -105,3 +124,40 @@ Reste à écrire cette nouvelle règle. Et là, une surprise nous attend : en im
 
 > **Chapitre suivant — III. Pourquoi faut-il une mémoire ?**
 > *Où l'on découvre qu'un souvenir suffit à fabriquer l'inertie.*
+
+## À l'établi — Seize jetons sur une rangée
+
+*Matériel : seize jetons (ou seize pois chiches) et une rangée de cases.*
+
+![](../figures/etabli-diffusion-0.png){.vignette}
+
+**Le décor.** Empilez les seize jetons sur la case du milieu. La diffusion, avec $\varepsilon = \tfrac14$, se joue ainsi : *à chaque tour, chaque case garde la moitié de sa pile et en donne un quart à chacune de ses deux voisines* — toutes les cases en même temps.
+
+![](../figures/etabli-diffusion-1.png){.vignette}
+
+**Tour 1.** La pile de $16$ garde $8$, donne $4$ à gauche et $4$ à droite.
+
+![](../figures/etabli-diffusion-2.png){.vignette}
+
+**Tour 2.** Le milieu garde $4$ et reçoit $1 + 1$ : $6$. Ses voisines gardent $2$ et reçoivent $2$ du milieu : $4$. Deux nouvelles cases reçoivent $1$. On lit $1, 4, 6, 4, 1$ : une ligne du triangle de Pascal.
+
+![](../figures/etabli-diffusion-3.png){.vignette}
+
+**Tour 3.** Il faut couper des jetons en quatre : $\tfrac14, \tfrac32, \tfrac{15}{4}, 5, \tfrac{15}{4}, \tfrac32, \tfrac14$.
+
+**Les comptes.** À chaque tour, relevez trois nombres :
+
+| tour | total des jetons | hauteur du sommet | rugosité |
+|---|---|---|---|
+| $0$ | $16$ | $16$ | $512$ |
+| $1$ | $16$ | $8$ | $64$ |
+| $2$ | $16$ | $6$ | $28$ |
+| $3$ | $16$ | $5$ | $16{,}5$ |
+
+Le total ne bouge pas. Le sommet fond. La rugosité s'effondre.
+
+![Le film entier, le tour le plus ancien au fond. La pile s'affaisse sur place : sa crête dessine une ligne droite vers nous, jamais une diagonale.](../figures/etabli-diffusion-histoire.png){width=80%}
+
+**Ce qu'on a vu.** Le sommet n'a pas quitté la case du milieu, et il n'existe aucune façon de disposer les jetons au départ pour qu'il la quitte. Une pile n'a pas de sens de marche.
+
+**À essayer.** Partez de deux piles de $8$ sur deux cases voisines. Le « centre » se déplace-t-il ?

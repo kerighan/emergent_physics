@@ -49,10 +49,23 @@ $$
 a_v \;=\; -\,b\,\deg(v).
 $$
 
-Voilà le point remarquable. Nous n'avions rien décidé sur le coefficient diagonal $a_v$ ; c'est l'exigence « un champ plat est inerte » qui l'a **calculé pour nous**, et qui l'a rendu égal au degré du point. En choisissant la normalisation $b = -1$ (un simple choix d'échelle et de signe), on obtient
+Voilà le point remarquable. Nous n'avions rien décidé sur le coefficient diagonal $a_v$ ; c'est l'exigence « un champ plat est inerte » qui l'a **calculé pour nous**, et qui l'a rendu égal au degré du point. En choisissant la normalisation $b = -1$ (un simple choix d'échelle et de signe : avec cette convention, un point qui *dépasse* ses voisins a un Laplacien *positif* ; ce que la nature fait de ce signe, c'est la dynamique des chapitres suivants qui le décidera), on obtient
 $$
 \boxed{\;(\mathcal{L}u)_v \;=\; \deg(v)\,u_v \;-\; \sum_{w \sim v} u_w \;=\; \sum_{w \sim v} \bigl(u_v - u_w\bigr).\;}
 $$
+C'est bien l'écart à la moyenne locale que nous cherchions : en notant $\bar u_v$ la moyenne des voisins de $v$, la somme des voisins vaut $\deg(v)\,\bar u_v$, donc
+$$
+(\mathcal{L}u)_v \;=\; \deg(v)\,\bigl(u_v - \bar u_v\bigr).
+$$
+Positif si $v$ dépasse ses voisins, négatif s'il est en creux, nul s'il est exactement à leur moyenne.
+
+La seconde écriture est la plus parlante : le point $v$ fait le tour de ses voisins et additionne, pour chacun, *de combien il le dépasse*.
+
+> **À la main.** Sur le graphe de la figure ci-dessous, le point $v$ porte la valeur $5$ et ses trois voisins portent $2$, $3$ et $4$. Alors
+> $$(\mathcal{L}u)_v = (5-2) + (5-3) + (5-4) = 6,$$
+> ou, ce qui revient au même, $3 \times 5 - (2+3+4) = 6$ : trois fois ma valeur (mon degré), moins la somme de mes voisins. Les autres points du graphe n'interviennent pas — $v$ ne les voit pas.
+
+![Le seul calcul local possible. Le point $v$ (en orange) ne voit que ses trois voisins (en bleu) ; la hauteur de chaque pile est la valeur du champ.](../figures/laplacien-local.png)
 
 Ce n'est pas *un* opérateur parmi d'autres. C'est, à une échelle près, **le seul** calcul local, homogène, linéaire et aveugle aux constantes qu'un point puisse effectuer. Les mathématiciens l'appellent le **Laplacien du graphe**, et l'écrivent sous forme matricielle
 $$
@@ -78,20 +91,34 @@ C'est notre exigence (c) devenue théorème : $\mathbf 1$ est vecteur propre de 
 $$
 (\mathcal{L}u)_n = (u_n - u_{n-1}) + (u_n - u_{n+1}) = -\bigl(u_{n+1} - 2u_n + u_{n-1}\bigr) = 0 .
 $$
-Une rampe régulière est « invisible » pour le Laplacien : ce qu'il détecte, ce n'est pas la pente, mais la **courbure** — le défaut de linéarité. On reconnaît d'ailleurs, au signe près, la différence seconde discrète $u_{n+1} - 2u_n + u_{n-1}$, l'analogue exact de $-\,\partial_x^2$. C'est pourquoi $L$ est le cousin discret de $-\Delta$, l'opposé du Laplacien continu.
+Une rampe régulière est « invisible » pour le Laplacien : ce qu'il détecte, ce n'est pas la pente, mais la **courbure** — le défaut de linéarité. On reconnaît d'ailleurs, au signe près, la différence seconde discrète $u_{n+1} - 2u_n + u_{n-1}$, l'analogue exact de $-\,\partial_x^2$ : pour une fonction régulière et un pas $h$, la formule de Taylor donne $u(x+h) - 2u(x) + u(x-h) \approx h^2\,u''(x)$ (les termes en $u'$ se détruisent, c'est tout l'intérêt de regarder des *deux* côtés). C'est pourquoi $L$ est le cousin discret de $-\Delta$, l'opposé du Laplacien continu.
+
+![Les trois lectures, sur une chaîne. En haut le champ $u$, en bas ce que chaque point calcule (les valeurs négatives pendent sous la table). Le Laplacien ne réagit ni au niveau, ni à la pente : seulement à la courbure. Pour le pic, de hauteur $3$ : le sommet dépasse chacun de ses deux voisins de $3$, d'où $+6$ ; chaque voisin est $3$ en dessous de lui, d'où $-3$.](../figures/trois-lectures.png)
 
 ## 5. Deux propriétés qui serviront partout
 
 Le Laplacien de graphe possède deux propriétés structurelles dont nous ferons un usage constant.
 
-**$L$ est symétrique.** Puisque $A$ est symétrique ($v\sim w \iff w \sim v$) et $D$ diagonale, $L = D - A$ est une matrice symétrique réelle. Elle est donc diagonalisable dans une base orthonormée de vecteurs propres, à valeurs propres réelles. Cette phrase, anodine aujourd'hui, sera au chapitre V la clé de toute la dynamique : elle garantit l'existence de « mouvements élémentaires ».
+**$L$ est symétrique.** Si $v$ est voisin de $w$, alors $w$ est voisin de $v$ : la matrice $A$ est symétrique, $D$ est diagonale, donc $L = D - A$ est symétrique. Concrètement, cela signifie que pour deux champs quelconques $u$ et $w$,
+$$
+u^\top L\, w \;=\; w^\top L\, u ,
+$$
+c'est-à-dire qu'on peut faire passer $L$ d'un côté à l'autre d'un produit scalaire. Cette remarque paraît anodine. Elle sera pourtant, au chapitre IV, la cheville de la conservation de l'énergie, et au chapitre V la raison pour laquelle l'univers possède des « mouvements élémentaires ».
 
 **$L$ est positive.** Un petit calcul, qu'il vaut la peine de faire une fois, révèle la vraie nature de $L$. Pour tout champ $u$,
 $$
 u^\top L\, u \;=\; \sum_{v} u_v \sum_{w\sim v}(u_v - u_w)
 \;=\; \sum_{\{v,w\}\in E} (u_v - u_w)^2 \;\ge\; 0 .
 $$
-(La somme se réorganise en sommant *une fois* sur chaque arête.) Cette quantité, appelée **énergie de Dirichlet**, mesure la « rugosité » totale du champ : elle est nulle si et seulement si $u$ est constant sur chaque composante connexe. Retenons-la : lorsque, au chapitre IV, nous partirons en quête d'une quantité que l'univers ne sait ni créer ni détruire, cette forme quadratique — la seule que le graphe nous offre naturellement — sera notre première suspecte.
+La seconde égalité mérite d'être vue de près. Dans la double somme, chaque arête $\{v,w\}$ apparaît *deux fois* : une fois quand on fait le tour des voisins de $v$, une fois quand on fait celui de $w$. Regroupons ces deux contributions :
+$$
+u_v\,(u_v - u_w) \;+\; u_w\,(u_w - u_v) \;=\; (u_v - u_w)^2 .
+$$
+Chaque arête contribue donc un carré, et un seul.
+
+> **À la main.** Sur le triangle (trois points tous voisins) avec $u = (1, 0, 0)$ : les deux arêtes qui touchent le premier point contribuent chacune $(1-0)^2 = 1$, la troisième contribue $(0-0)^2 = 0$. Total : $2$. Vérification par l'autre formule : $(\mathcal{L}u) = (2, -1, -1)$, d'où $u^\top L u = 1\times 2 + 0 + 0 = 2$. ✓
+
+Cette quantité, appelée **énergie de Dirichlet**, mesure la « rugosité » totale du champ : elle est nulle si et seulement si $u$ est constant sur chaque composante connexe (une somme de carrés n'est nulle que si chaque carré l'est : $u$ prend alors la même valeur aux deux bouts de chaque arête, donc, de proche en proche, partout où l'on peut aller en suivant des arêtes). Retenons-la : lorsque, au chapitre IV, nous partirons en quête d'une quantité que l'univers ne sait ni créer ni détruire, cette forme quadratique — la seule que le graphe nous offre naturellement — sera notre première suspecte.
 
 ## 6. Où nous en sommes
 
@@ -107,3 +134,23 @@ Et c'est de cet échec que naîtra toute la mécanique.
 
 > **Chapitre suivant — II. Peut-on déplacer un objet ?**
 > *Nous ne connaissons pas encore la vitesse.*
+
+## À l'établi — Un Laplacien au crayon
+
+*Matériel : une feuille, un crayon. Cinq minutes.*
+
+![](../figures/etabli-laplacien-champ.png){.vignette}
+
+**Le décor.** Dessinez ce petit graphe : un triangle $A$, $B$, $C$, prolongé par une queue $C$–$D$–$E$. Posez sur chaque nœud une pile de jetons : $3$, $1$, $4$, $0$, $2$. C'est le champ.
+
+![](../figures/etabli-laplacien-laplacien.png){.vignette}
+
+**Geste 1 — le Laplacien, nœud par nœud.** La recette : *(nombre de voisins) × (ma valeur) − (somme de mes voisins)*. $A$ : $2\times3 - (1 + 4) = 1$. $B$ : $2\times1 - (3+4) = -5$, très en dessous des siens. $C$, qui a trois voisins : $3\times4 - (3 + 1 + 0) = 8$, le sommet du paysage. $D$ : $2\times0 - (4+2) = -6$, le creux. $E$, au bout, n'a qu'un voisin : $2 - 0 = 2$.
+
+**Geste 2 — la vérification gratuite.** Additionnez les cinq résultats : $1 - 5 + 8 - 6 + 2 = 0$. Ce sera toujours zéro, quel que soit le champ : chaque lien fait monter un nœud d'autant qu'il fait descendre l'autre.
+
+![](../figures/etabli-laplacien-liens.png){.vignette}
+
+**Geste 3 — la rugosité, de deux façons.** Sur chaque lien, écrivez le carré de l'écart entre ses deux bouts : $4$, $1$, $9$, $16$, $4$. Total $34$. Maintenant multipliez chaque valeur par son Laplacien : $3\times1 + 1\times(-5) + 4\times8 + 0\times(-6) + 2\times2 = 34$. Les deux comptes tombent d'accord : c'est $u^\top L u = \sum (u_v - u_w)^2$, l'identité du §5.
+
+**À essayer.** Ajoutez $10$ jetons sur chaque nœud et recommencez : rien ne change. Puis coupez le lien $C$–$D$ : quels nœuds s'en aperçoivent ?

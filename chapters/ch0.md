@@ -12,6 +12,8 @@ Il ne reste qu'une immense collection de points, reliés entre eux. Et chaque po
 
 > **« Quels sont mes voisins ? »**
 
+![Tout ce que sait un point : la liste de ses voisins. Les positions sur la page ne servent qu'à dessiner ; on pourrait déplacer les points à volonté sans rien changer au monde, tant que l'on conserve les liens.](../figures/reseau.png)
+
 C'est tout. Aucun point ne connaît sa position, car il n'y a pas de position. Aucun ne connaît sa distance à un autre, car il n'y a pas de distance. Il n'y a que ce tissu de relations : *qui touche qui*.
 
 À première vue, la situation paraît désespérée. Comment parler de mouvement lorsqu'il n'existe plus de direction ? Comment définir une vitesse lorsqu'il n'existe plus de distance ? Comment parler d'une force lorsqu'il n'existe plus de trajectoire ? Toute la physique semble s'être évaporée avec la géométrie.
@@ -55,6 +57,20 @@ Au seuil de ce livre, aucune des questions suivantes n'a de réponse. C'est le p
 - Pourquoi certaines structures se comportent-elles comme des particules ?
 
 Nous ne supposerons aucune de ces réponses. Nous allons les découvrir — ou découvrir qu'elles n'existent pas.
+
+## Comment lire ce livre
+
+Un résultat de physique peut s'établir de trois manières, et il importe de toujours savoir laquelle on a sous les yeux. Ce livre les distingue par trois encadrés, auxquels s'ajoute un atelier en fin de chapitre.
+
+> **À la main.** Un calcul que l'on peut refaire au crayon, sur trois ou quatre nœuds, sans rien admettre. C'est le cœur du livre : aucune formule générale n'y est énoncée avant d'avoir été *vue* fonctionner sur un exemple minuscule.
+
+> **Expérience.** Un résultat obtenu en laissant tourner la règle sur ordinateur. Ce n'est pas une preuve, c'est une observation — mais elle est reproductible : chaque expérience est rejouée par le programme qui accompagne le livre, et chaque nombre cité en sort.
+
+> **À l'établi.** Chaque chapitre se termine par un atelier : un objet minuscule — une bosse sur dix cases, quatre nœuds en rond, deux aiguilles — qu'on fait évoluer soi-même, image par image, avec du papier quadrillé ou une poignée de jetons. Ne les sautez pas : c'est là que les formules cessent d'être des formules.
+
+> **Admis.** Un théorème dont la démonstration complète nous entraînerait trop loin. Nous dirons alors franchement que nous l'admettons, d'où il vient, et pourquoi il est raisonnable d'y croire.
+
+Tout le reste — c'est-à-dire l'essentiel — est démontré dans le texte. Lorsqu'un calcul est annoncé comme « court », il est écrit en entier.
 
 ## Le nom de la chose
 
